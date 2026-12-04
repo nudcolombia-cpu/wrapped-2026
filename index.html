@@ -8,28 +8,29 @@
 html,body{height:100%;background:#2B2D2F;font-family:system-ui,-apple-system,sans-serif}
 body{display:flex;justify-content:center;align-items:center}
 #stage{container-type:inline-size;position:relative;overflow:hidden;aspect-ratio:9/16;height:min(100dvh,calc(100vw*16/9));background:var(--paper);color:var(--ink)}
-.s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:4cqw;padding:8cqw;background-size:cover;background-position:center}
+.s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-end;gap:3cqw;padding:6cqw;background-size:cover;background-position:center}
 .s.on{display:flex}
-h1{font-size:11cqw;line-height:1.05}h2{font-size:7.4cqw;line-height:1.15}
-p,label{font-size:4.4cqw;line-height:1.35}
-.opt,.btn,input{font:inherit;font-size:4.6cqw;padding:3.6cqw 4cqw;border-radius:4cqw;border:.6cqw solid var(--ink);color:var(--ink);background:rgba(244,241,234,.93);text-align:left;width:100%}
+.pn{background:rgba(244,241,234,.9);border-radius:4cqw;padding:4cqw;display:flex;flex-direction:column;gap:2.5cqw}
+h1{font-size:10cqw;line-height:1.05}h2{font-size:7cqw;line-height:1.15}
+p,label{font-size:4.2cqw;line-height:1.35}
+.opt,.btn,input{font:inherit;font-size:4.4cqw;padding:3.2cqw 4cqw;border-radius:4cqw;border:.6cqw solid var(--ink);color:var(--ink);background:rgba(244,241,234,.93);text-align:left;width:100%}
 .opt:active{background:var(--y)}
 .btn{background:var(--g);font-weight:700;text-align:center;cursor:pointer}
 .btn.alt{background:var(--b)}
 input{background:#FBF9F4}
-#bar{position:absolute;top:0;left:0;height:1.4cqw;background:var(--g);width:0;transition:width .3s}
-#res{align-items:center;padding:4cqw;gap:2.5cqw}
+#bar{position:absolute;top:0;left:0;height:1.4cqw;background:var(--g);width:0;transition:width .3s;z-index:2}
+#res{align-items:center;justify-content:center;padding:4cqw;gap:2.5cqw;background:var(--paper)}
 #res img{height:74%;max-width:100%;border-radius:3cqw}
 #res .row{display:flex;gap:2cqw;width:100%}
-#res .btn{padding:2.6cqw;font-size:4cqw}
+#res .btn{padding:2.6cqw;font-size:4cqw;text-align:center}
 .chk{display:flex;gap:2.5cqw;align-items:flex-start}.chk input{width:6cqw;height:6cqw;padding:0;flex:none}
 </style></head><body>
 <div id="stage"><div id="bar"></div>
 <section class="s on" id="welcome">
-<h1>Wrapped nudista 2026</h1>
-<p>Descubre qué tipo de nudista fuiste este año en la comunidad y comparte tu tarjeta.</p>
+<div class="pn"><h1>Wrapped nudista 2026</h1>
+<p>Descubre qué tipo de nudista fuiste este año en la comunidad y comparte tu tarjeta.</p></div>
 <input id="nick" maxlength="24" placeholder="Tu nombre o nickname" autocomplete="off">
-<label class="chk"><input type="checkbox" id="consent"><span>Quiero sumar mi resultado al conteo anónimo de la comunidad (sin nombre ni datos personales).</span></label>
+<label class="chk pn" style="flex-direction:row"><input type="checkbox" id="consent"><span>Quiero sumar mi resultado al conteo anónimo de la comunidad (sin nombre ni datos personales).</span></label>
 <button class="btn" id="go">INICIAR</button>
 </section>
 <section class="s" id="q"></section>
@@ -37,9 +38,10 @@ input{background:#FBF9F4}
 </div>
 <script>
 const CFG={
- HANDLE:'@directorionudcol',            // usuario que sale en la tarjeta
- ENDPOINT:'',                            // URL del Apps Script (contador anónimo)
- BG:{}  // ej: {welcome:'img/bienvenida.webp',q1:'img/q1.webp',...,p1:'img/perfil1.webp',...,p6:'img/perfil6.webp'}
+ HANDLE:'@DirectorioNudCol',
+ ENDPOINT:'',  // URL del Apps Script (contador anónimo)
+ BG:{welcome:'img/welcome.webp',q1:'img/q1.webp',q2:'img/q2.webp',q3:'img/q3.webp',q4:'img/q4.webp',q5:'img/q5.webp',q6:'img/q6.webp',
+  p1:'img/p1.webp',p2:'img/P2.webp',p3:'img/P3.webp',p4:'img/P4.webp',p5:'img/P5.webp'}  // p6 pendiente
 };
 const Q=[
 {t:'¿A cuántos eventos asististe en 2026?',o:['1 a 10','11 a 30','31 a 50','+50']},
@@ -59,13 +61,13 @@ const $=id=>document.getElementById(id);
 let A=[],nick='',blob=null;
 function bg(el,k){el.style.backgroundImage=CFG.BG[k]?`url(${CFG.BG[k]})`:'';}
 bg($('welcome'),'welcome');
-Object.values(CFG.BG).forEach(u=>{const i=new Image();i.src=u});
+addEventListener('load',()=>Object.values(CFG.BG).forEach(u=>{const i=new Image();i.src=u}));
 $('go').onclick=()=>{nick=$('nick').value.trim()||'Nudista';A=[];show('q');ask(0)};
 function show(id){document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id))}
 function ask(i){
  $('bar').style.width=(i/6*100)+'%';
  const s=$('q');bg(s,'q'+(i+1));
- s.innerHTML=`<p>${i+1} / 6</p><h2>${Q[i].t}</h2>`+Q[i].o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('');
+ s.innerHTML=`<div class="pn"><p>${i+1} / 6</p><h2>${Q[i].t}</h2></div>`+Q[i].o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('');
  s.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A[i]=+b.dataset.k;i<5?ask(i+1):finish()});
 }
 function profile(){
@@ -100,15 +102,17 @@ async function card(id){
  c.fillStyle=p.c;c.fillRect(0,0,1080,1080);
  const im=CFG.BG['p'+id]?await img(CFG.BG['p'+id]):null;
  if(im){const k=Math.max(1080/im.width,1080/im.height);c.drawImage(im,(1080-im.width*k)/2,(1080-im.height*k)/2,im.width*k,im.height*k)}
- else{c.fillStyle='rgba(43,45,47,.12)';c.beginPath();c.arc(540,600,330,0,7);c.fill();c.fillStyle='#2B2D2F';c.font='bold 300px system-ui';c.fillText(id,540,650)}
- c.fillStyle='#2B2D2F';c.font='bold 62px system-ui';c.fillText('WRAPPED NUDISTA 2026',540,130);
- c.font='46px system-ui';c.fillText(nick,540,200);
- c.font='bold 88px system-ui';const y=wrap(c,p.n,540,1190,920,98);
- c.font='42px system-ui';const y2=wrap(c,p.t,540,y+90,900,56);
- c.font='38px system-ui';
- c.fillText('Eventos: '+Q[0].o[A[0]]+'  ·  Ciudades: '+Q[1].o[A[1]],540,1660);
- wrap(c,'Para 2027: '+Q[5].o[A[5]],540,1725,900,50);
- c.font='bold 46px system-ui';c.fillText(CFG.HANDLE+'  ·  directorionudcol.com',540,1850);
+ else{c.fillStyle='rgba(43,45,47,.12)';c.beginPath();c.arc(540,540,330,0,7);c.fill();c.fillStyle='#2B2D2F';c.font='bold 300px system-ui';c.textBaseline='middle';c.fillText(id,540,540);c.textBaseline='alphabetic'}
+ c.fillStyle=p.c;c.fillRect(0,1080,1080,14);
+ c.fillStyle='#2B2D2F';
+ c.font='bold 34px system-ui';c.fillText('WRAPPED NUDISTA 2026',540,1150);
+ c.font='bold 58px system-ui';c.fillText(nick,540,1215);
+ c.font='bold 80px system-ui';const y=wrap(c,p.n,540,1315,940,88);
+ c.font='40px system-ui';wrap(c,p.t,540,y+75,900,52);
+ c.font='36px system-ui';
+ c.fillText('Eventos: '+Q[0].o[A[0]]+'  ·  Ciudades: '+Q[1].o[A[1]],540,1715);
+ wrap(c,'Para 2027: '+Q[5].o[A[5]],540,1765,900,46);
+ c.font='bold 40px system-ui';c.fillText(CFG.HANDLE+'  ·  directorionudcol.com',540,1870);
  return new Promise(r=>cv.toBlob(r,'image/png'));
 }
 </script></body></html>

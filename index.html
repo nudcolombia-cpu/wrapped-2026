@@ -24,7 +24,7 @@ input{background:#FBF9F4}
 #res .row{display:flex;gap:2cqw;width:100%}
 #res .btn{padding:2.6cqw;font-size:4cqw;text-align:center}
 .chk{display:flex;gap:2.5cqw;align-items:flex-start}.chk input{width:6cqw;height:6cqw;padding:0;flex:none}
-.og{display:flex;flex-direction:column;gap:3cqw}.og.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}.og.two .opt{font-size:4cqw;padding:3cqw}</style></head><body>
+.og{display:flex;flex-direction:column;gap:3cqw}.og.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}.og.two .opt{font-size:4cqw;padding:3cqw}a.btn{display:block;text-decoration:none}</style></head><body>
 <div id="stage"><div id="bar"></div>
 <section class="s on" id="welcome">
 <div class="pn"><h1>Wrapped nudista 2026</h1>
@@ -53,7 +53,9 @@ const FL=['rumba','naturaleza','arte','comunidad','viaje'],PID=[3,4,5,6,7];
 const $=id=>document.getElementById(id);
 let A=[],nick='',blob=null;
 function bg(el,k){el.style.backgroundImage=CFG.BG[k]?`url(${CFG.BG[k]})`:'';}
+const IAB=/Instagram|FBAN|FBAV|FB_IAB|TikTok|Snapchat|Line\//i.test(navigator.userAgent);
 bg($('welcome'),'welcome');
+if(IAB){const n=document.createElement('p');n.className='pn';n.innerHTML='<b>Tip:</b> el navegador de Instagram no permite guardar ni compartir la tarjeta. Toca los tres puntos (⋯) y elige <b>Abrir en el navegador</b> antes de empezar.';$('welcome').insertBefore(n,$('welcome').firstChild)}
 addEventListener('load',()=>Object.values(CFG.BG).forEach(u=>{const i=new Image();i.src=u}));
 $('go').onclick=()=>{nick=$('nick').value.trim()||'Nudista';A=[];show('q');ask(0)};
 function show(id){document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id))}
@@ -78,9 +80,12 @@ async function finish(){
  const r=calc();
  if($('consent').checked&&CFG.ENDPOINT)fetch(CFG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:r.id,a:A})}).catch(()=>{});
  blob=await card(r);
- $('res').innerHTML=`<img alt="Tu Wrapped nudista 2026" src="${URL.createObjectURL(blob)}"><p style="text-align:center">Si no puedes descargar, mantén presionada la imagen para guardarla.</p><div class="row"><button class="btn" id="sh">Compartir</button><button class="btn alt" id="dl">Descargar</button><button class="btn alt" id="rs">Repetir</button></div>`;
+ const u=location.href.split('#')[0];
+ $('res').innerHTML=`<img alt="Tu Wrapped nudista 2026" src="${URL.createObjectURL(blob)}">`+(IAB?`<p style="text-align:center"><b>Estás en el navegador de Instagram, que bloquea compartir y descargar.</b> Mantén presionada la imagen para guardarla o abre este enlace en tu navegador.</p><div class="row">${/Android/i.test(navigator.userAgent)?'<a class="btn" href="intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;end">Abrir en mi navegador</a>':''}<button class="btn" id="cp">Copiar enlace</button><button class="btn alt" id="rs">Repetir</button></div>`:`<p style="text-align:center">Si no puedes descargar, mantén presionada la imagen para guardarla.</p><div class="row"><button class="btn" id="sh">Compartir</button><button class="btn alt" id="dl">Descargar</button><button class="btn alt" id="rs">Repetir</button></div>`);
  show('res');
- $('sh').onclick=share;$('dl').onclick=dl;$('rs').onclick=()=>{$('bar').style.width=0;show('welcome')};
+ $('rs').onclick=()=>{$('bar').style.width=0;show('welcome')};
+ if(IAB){$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('cp').textContent='¡Enlace copiado!'}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('cp').textContent='¡Enlace copiado!'}catch(_){$('cp').textContent=u}t.remove()}}}
+ else{$('sh').onclick=share;$('dl').onclick=dl}
 }
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wrapped-nudista-2026.png';a.click()}
 async function share(){

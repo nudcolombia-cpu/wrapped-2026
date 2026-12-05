@@ -20,7 +20,7 @@ p,label{font-size:4.2cqw;line-height:1.35}
 input{background:#FBF9F4}
 #bar{position:absolute;top:0;left:0;height:1.4cqw;background:var(--g);width:0;transition:width .3s;z-index:2}
 #res{align-items:center;justify-content:center;padding:4cqw;gap:2.5cqw;background:var(--paper)}
-#res img{height:74%;max-width:100%;border-radius:3cqw}
+#res img{flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:contain;border-radius:3cqw}#res p{font-size:3.6cqw}
 #res .row{display:flex;gap:2cqw;width:100%}
 #res .btn{padding:2.6cqw;font-size:4cqw;text-align:center}
 .chk{display:flex;gap:2.5cqw;align-items:flex-start}.chk input{width:6cqw;height:6cqw;padding:0;flex:none}
@@ -81,11 +81,19 @@ async function finish(){
  if($('consent').checked&&CFG.ENDPOINT)fetch(CFG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:r.id,a:A})}).catch(()=>{});
  blob=await card(r);
  const u=location.href.split('#')[0];
- $('res').innerHTML=`<img alt="Tu Wrapped nudista 2026" src="${URL.createObjectURL(blob)}">`+(IAB?`<p style="text-align:center"><b>Estás en el navegador de Instagram, que bloquea compartir y descargar.</b> Mantén presionada la imagen para guardarla o abre este enlace en tu navegador.</p><div class="row">${/Android/i.test(navigator.userAgent)?'<a class="btn" href="intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;end">Abrir en mi navegador</a>':''}<button class="btn" id="cp">Copiar enlace</button><button class="btn alt" id="rs">Repetir</button></div>`:`<p style="text-align:center">Si no puedes descargar, mantén presionada la imagen para guardarla.</p><div class="row"><button class="btn" id="sh">Compartir</button><button class="btn alt" id="dl">Descargar</button><button class="btn alt" id="rs">Repetir</button></div>`);
- show('res');
+ $('res').innerHTML=`<img alt="Tu Wrapped nudista 2026" src="${URL.createObjectURL(blob)}">`+(IAB?`<p style="text-align:center"><b>Estás en el navegador de Instagram, que bloquea compartir y descargar.</b> Mantén presionada la imagen para guardarla o abre este enlace en tu navegador.</p><div class="row">${/Android/i.test(navigator.userAgent)?'<a class="btn" href="intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;end">Abrir en mi navegador</a>':''}<button class="btn" id="cp">Copiar enlace</button><button class="btn alt" id="rs">Repetir</button></div><button class="btn alt" id="fs">Ver tarjeta a pantalla completa</button>`:`<p style="text-align:center">Si no puedes descargar, mantén presionada la imagen para guardarla.</p><div class="row"><button class="btn" id="sh">Compartir</button><button class="btn alt" id="dl">Descargar</button><button class="btn alt" id="rs">Repetir</button></div><button class="btn alt" id="fs">Ver tarjeta a pantalla completa</button>`);
+ show('res');$('fs').onclick=fullCard;
  $('rs').onclick=()=>{$('bar').style.width=0;show('welcome')};
  if(IAB){$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('cp').textContent='¡Enlace copiado!'}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('cp').textContent='¡Enlace copiado!'}catch(_){$('cp').textContent=u}t.remove()}}}
  else{$('sh').onclick=share;$('dl').onclick=dl}
+}
+function fullCard(){
+ const o=document.createElement('div');
+ o.style.cssText='position:absolute;inset:0;z-index:5;background:#2B2D2F;display:flex;align-items:center;justify-content:center';
+ o.innerHTML=`<img src="${URL.createObjectURL(blob)}" style="width:100%;height:100%;object-fit:contain"><div class="hint" style="position:absolute;left:0;right:0;bottom:4cqw;text-align:center;font-size:4cqw;color:#F4F1EA;transition:opacity .6s">Toma una captura de pantalla · toca para cerrar</div>`;
+ o.onclick=()=>o.remove();
+ $('stage').appendChild(o);
+ setTimeout(()=>{const h=o.querySelector('.hint');if(h)h.style.opacity=0},3500);
 }
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wrapped-nudista-2026.png';a.click()}
 async function share(){

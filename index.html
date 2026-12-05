@@ -55,7 +55,10 @@ let A=[],nick='',blob=null;
 function bg(el,k){el.style.backgroundImage=CFG.BG[k]?`url(${CFG.BG[k]})`:'';}
 const IAB=/Instagram|FBAN|FBAV|FB_IAB|TikTok|Snapchat|Line\//i.test(navigator.userAgent);
 bg($('welcome'),'welcome');
-if(IAB){const n=document.createElement('p');n.className='pn';n.innerHTML='<b>Tip:</b> el navegador de Instagram no permite guardar ni compartir la tarjeta. Toca los tres puntos (⋯) y elige <b>Abrir en el navegador</b> antes de empezar.';$('welcome').insertBefore(n,$('welcome').firstChild)}
+if(IAB){const u0=location.href.split('#')[0],n=document.createElement('div');n.className='pn';
+ n.innerHTML='<p><b>Tip:</b> el navegador de Instagram no permite guardar ni compartir la tarjeta. Ábrela en tu navegador antes de empezar: toca ⋯ → <b>Abrir en el navegador</b>.</p>'+(/Android/i.test(navigator.userAgent)?'<a class="btn" href="intent://'+u0.replace(/^https?:\/\//,'')+'#Intent;scheme=https;end">Abrir en mi navegador</a>':'')+'<button class="btn alt" id="cp0">Copiar enlace</button>';
+ $('welcome').insertBefore(n,$('welcome').firstChild);
+ $('cp0').onclick=async()=>{const b=$('cp0');try{await navigator.clipboard.writeText(u0);b.textContent='¡Enlace copiado!'}catch(e){const t=document.createElement('textarea');t.value=u0;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='¡Enlace copiado!'}catch(_){b.textContent=u0}t.remove()}}}
 addEventListener('load',()=>Object.values(CFG.BG).forEach(u=>{const i=new Image();i.src=u}));
 $('go').onclick=()=>{nick=$('nick').value.trim()||'Nudista';A=[];show('q');ask(0)};
 function show(id){document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id))}

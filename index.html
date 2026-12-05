@@ -24,7 +24,7 @@ input{background:#FBF9F4}
 #res .row{display:flex;gap:2cqw;width:100%}
 #res .btn{padding:2.6cqw;font-size:4cqw;text-align:center}
 .chk{display:flex;gap:2.5cqw;align-items:flex-start}.chk input{width:6cqw;height:6cqw;padding:0;flex:none}
-</style></head><body>
+.og{display:flex;flex-direction:column;gap:3cqw}.og.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}.og.two .opt{font-size:4cqw;padding:3cqw}</style></head><body>
 <div id="stage"><div id="bar"></div>
 <section class="s on" id="welcome">
 <div class="pn"><h1>Wrapped nudista 2026</h1>
@@ -37,26 +37,19 @@ input{background:#FBF9F4}
 <section class="s" id="res"></section>
 </div>
 <script>
-const CFG={
- HANDLE:'@DirectorioNudCol',
- ENDPOINT:'https://script.google.com/macros/s/AKfycbzUTkthHIFiBUsHePcr8Aeqzw0XGwTNiTCOhvhSntsWMSD9xger-fTuH8rEJJ4fjnc/exec',  // URL del Apps Script (contador anónimo)
- BG:{welcome:'welcome.webp',q1:'q1.webp',q2:'q2.webp',q3:'q3.webp',q4:'q4.webp',q5:'q5.webp',q6:'q6.webp',
-  p1:'p1.webp',p2:'P2.webp',p3:'P3.webp',p4:'P4.webp',p5:'P5.webp',p6:'p6.webp'}  // p6 pendiente
-};
-const Q=[
-{t:'¿A cuántos eventos asististe en 2026?',o:['1 a 10','11 a 30','31 a 50','+50']},
-{t:'¿Cuántas ciudades visitaste asistiendo a los eventos?',o:['1','2 a 4','5 o más']},
-{t:'¿Qué fue lo que más disfrutaste de los eventos en 2026?',o:['Descanso en la naturaleza','Rumba al natural','Arte con el cuerpo','Integración con la comunidad']},
-{t:'¿Qué tipo de evento fue tu preferido?',o:['Paseos, encuentros, festivales','Fiesta, rumba, baile','Bienestar (yoga, entrenamiento)','Arte (bodypaint, dibujo, fotografía)','Juegos, dinámicas de competición']},
-{t:'¿Cómo vives el nudismo?',o:['Es mi gran secreto','Solo sabe mi pareja','Mis amigos lo saben','Lo posteo en mis redes','Reenvío todo evento e invito a mis conocidos']},
-{t:'¿Qué esperas para 2027?',o:['Asistir a los mismos eventos','Asistir a más eventos','Tener una membresía por todas mis asistencias','Que haya el doble de eventos para ir']}];
+const CFG={HANDLE:'@DirectorioNudCol',ENDPOINT:'https://script.google.com/macros/s/AKfycbzUTkthHIFiBUsHePcr8Aeqzw0XGwTNiTCOhvhSntsWMSD9xger-fTuH8rEJJ4fjnc/exec',
+ BG:{welcome:'welcome.webp',q1:'q1.webp',q2:'q2.webp',q3:'q3.webp',q4:'q4.webp',q5:'q5.webp',q6:'q6.webp',q7:'q7.webp',p1:'p1.webp',p2:'P2.webp',p3:'P3.webp',p4:'P4.webp',p5:'P5.webp',p6:'p6.webp',p7:'p7.webp'},
+ QBG:['q1','q2','q3','q4','q5','q6','q7','q1','q5','q6','q2']};
+const Q=[{"t": "¿A cuántos eventos asististe en 2026?", "o": ["1 a 10", "11 a 30", "31 a 50", "+50"]}, {"t": "¿Cuántas ciudades visitaste asistiendo a los eventos?", "o": ["1", "2 a 4", "5 o más"], "w": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 1], [0, 0, 0, 0, 3]]}, {"t": "¿Qué prefieres hacer en los eventos nudistas?", "o": ["Pintar la piel", "Bailar toda la noche", "Nadar en la piscina o el río", "Conocer gente nueva", "Meditar en la naturaleza"], "w": [[0, 0, 3, 0, 0], [3, 0, 0, 0, 0], [0, 2, 0, 0, 0], [0, 0, 0, 3, 0], [0, 3, 0, 0, 0]]}, {"t": "¿Qué tipo de evento fue tu preferido?", "o": ["Paseos, encuentros, festivales", "Fiesta, rumba, baile", "Bienestar (yoga, entrenamiento)", "Arte (bodypaint, dibujo, fotografía)", "Juegos, dinámicas de competición"], "w": [[0, 1, 0, 0, 1], [3, 0, 0, 0, 0], [0, 3, 0, 0, 0], [0, 0, 3, 0, 0], [0, 0, 0, 1, 0]]}, {"t": "¿Cómo vives el nudismo?", "o": ["Es mi gran secreto", "Solo sabe mi pareja", "Mis amigos lo saben", "Lo posteo en mis redes", "Reenvío todo evento e invito a mis conocidos"], "w": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 2, 0], [0, 0, 0, 3, 0]]}, {"t": "¿Qué esperas para 2027?", "o": ["Asistir a los mismos eventos", "Asistir a más eventos", "Tener una membresía por todas mis asistencias", "Que haya el doble de eventos para ir"]}, {"t": "¿Cuánto tiempo llevas en el nudismo social?", "o": ["Lo descubrí este año", "1 a 2 años", "3 a 5 años", "Más de 5 años"]}, {"t": "¿Cuál es la duración ideal de tus eventos?", "o": ["1 a 3 horas (yoga, juegos de mesa)", "4 a 6 horas (karaoke, cenas, parches)", "7 a 10 horas (fiestas, rumbas)", "2 a 4 días (paseos, festivales, encuentros fuera de la ciudad)"], "w": [[0, 1, 0, 0, 0], [0, 0, 0, 1, 0], [2, 0, 0, 0, 0], [0, 1, 0, 0, 3]]}, {"t": "¿Con quién sueles ir a los eventos?", "o": ["Solo/a", "Con mi pareja", "Con amigos", "Con mi comunidad o agrupación"], "w": [[0, 1, 0, 0, 0], [0, 0, 0, 1, 0], [1, 0, 0, 1, 0], [1, 0, 0, 2, 0]]}, {"t": "¿Con qué frecuencia vas a eventos nudistas?", "o": ["1 vez al mes o menos", "1 a 3 veces al mes", "4 a 6 veces al mes"]}, {"t": "¿Dónde viviste tu mejor evento?", "o": ["Cartagena", "Turbaco", "Medellín", "San Jerónimo", "Antioquia", "Bucaramanga", "Bogotá", "Apiay"]}];
 const P={
 1:{n:'Recién llegado a la comunidad',c:'#87CEEB',t:'Acabas de descubrir el nudismo y aún buscas tu evento preferido. Te sientes cada vez más libre y quieres conocer más personas y lugares.'},
 2:{n:'Nudista experimentado',c:'#A9D8B0',t:'Ya conoces casi todos los eventos y hay caras familiares. Recomiendas con confianza y hablas con propiedad de la filosofía nudista.'},
 3:{n:'El alma de la fiesta',c:'#FFF176',t:'La rumba te llama. Cargas tu parlante a los paseos y adaptas pistas de baile en cada espacio: música y nudismo te hacen feliz.'},
 4:{n:'Nudista de cuerpo y alma',c:'#4CAF50',t:'La ropa fue solo la primera capa que soltaste. Tus dudas y prejuicios cayeron; deporte y nudismo ya son inseparables.'},
 5:{n:'Nudista bohemio',c:'#F2B8A2',t:'Carboncillos, colores, pinceles y, claro, tu toalla. Para ti el cuerpo es el primer elemento del arte.'},
-6:{n:'El nudista confiable',c:'#B9A7E0',t:'Tu cantimplora tiene sellos de cada agrupación del país. Estás entre los primeros inscritos y difundes la filosofía nudista.'}};
+6:{n:'El nudista confiable',c:'#B9A7E0',t:'Tu cantimplora tiene sellos de cada agrupación del país. Estás entre los primeros inscritos y difundes la filosofía nudista.'},
+7:{n:'Nudista viajero',c:'#F6C177',t:'No te pierdes un festival ni un encuentro. Cruzas ciudades con la maleta lista y para ti el nudismo también es viaje: cada destino, una comunidad nueva.'}};
+const FL=['rumba','naturaleza','arte','comunidad','viaje'],PID=[3,4,5,6,7];
 const $=id=>document.getElementById(id);
 let A=[],nick='',blob=null;
 function bg(el,k){el.style.backgroundImage=CFG.BG[k]?`url(${CFG.BG[k]})`:'';}
@@ -65,26 +58,27 @@ addEventListener('load',()=>Object.values(CFG.BG).forEach(u=>{const i=new Image(
 $('go').onclick=()=>{nick=$('nick').value.trim()||'Nudista';A=[];show('q');ask(0)};
 function show(id){document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id))}
 function ask(i){
- $('bar').style.width=(i/6*100)+'%';
- const s=$('q');bg(s,'q'+(i+1));
- s.innerHTML=`<div class="pn"><p>${i+1} / 6</p><h2>${Q[i].t}</h2></div>`+Q[i].o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('');
- s.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A[i]=+b.dataset.k;i<5?ask(i+1):finish()});
+ const n=Q.length;$('bar').style.width=(i/n*100)+'%';
+ const s=$('q');bg(s,CFG.QBG[i]);
+ s.innerHTML=`<div class="pn"><p>${i+1} / ${n}</p><h2>${Q[i].t}</h2></div><div class="og${Q[i].o.length>6?' two':''}">`+Q[i].o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')+'</div>';
+ s.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A[i]=+b.dataset.k;i<n-1?ask(i+1):finish()});
 }
-function profile(){
- const att=[0,1,2,3][A[0]]+A[1], vis=A[4];
- const tp=(A[2]==1)+(A[3]==1), ts=(A[2]==0)+(A[3]==2), ta=(A[2]==2)+(A[3]==3);
- if(att<=1)return 1;
- const m=Math.max(tp,ts,ta);
- if(m>=2&&[tp,ts,ta].filter(v=>v===m).length===1)return tp===m?3:ts===m?4:5;
- return vis>=3&&att>=3?6:2;
+function calc(){
+ const S=[0,0,0,0,0];
+ Q.forEach((q,i)=>{if(q.w)q.w[A[i]].forEach((v,j)=>S[j]+=v)});
+ Q[2].w[A[2]].forEach((v,j)=>S[j]+=v*.01);
+ const lvl=A[6]+(A[0]>0)+(A[0]>1)+A[9];
+ const ord=[0,1,2,3,4].sort((a,b)=>S[b]-S[a]);
+ const id=lvl<=1?1:(S[ord[0]]>=3?PID[ord[0]]:2);
+ const main=id>2?ord[0]:-1;
+ return {id,lvl,sec:ord.find(j=>j!==main&&S[j]>=2)};
 }
 async function finish(){
  $('bar').style.width='100%';
- const id=profile();
- if($('consent').checked&&CFG.ENDPOINT)fetch(CFG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:id,a:A})}).catch(()=>{});
- blob=await card(id);
- const r=$('res');
- r.innerHTML=`<img alt="Tu Wrapped nudista 2026" src="${URL.createObjectURL(blob)}"><p style="text-align:center">Si no puedes descargar, mantén presionada la imagen para guardarla.</p><div class="row"><button class="btn" id="sh">Compartir</button><button class="btn alt" id="dl">Descargar</button><button class="btn alt" id="rs">Repetir</button></div>`;
+ const r=calc();
+ if($('consent').checked&&CFG.ENDPOINT)fetch(CFG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:r.id,a:A})}).catch(()=>{});
+ blob=await card(r);
+ $('res').innerHTML=`<img alt="Tu Wrapped nudista 2026" src="${URL.createObjectURL(blob)}"><p style="text-align:center">Si no puedes descargar, mantén presionada la imagen para guardarla.</p><div class="row"><button class="btn" id="sh">Compartir</button><button class="btn alt" id="dl">Descargar</button><button class="btn alt" id="rs">Repetir</button></div>`;
  show('res');
  $('sh').onclick=share;$('dl').onclick=dl;$('rs').onclick=()=>{$('bar').style.width=0;show('welcome')};
 }
@@ -95,8 +89,8 @@ async function share(){
 }
 function wrap(c,t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l+wd+' ';if(c.measureText(n).width>w&&l){c.fillText(l.trim(),x,y);y+=lh;l=wd+' '}else l=n}c.fillText(l.trim(),x,y);return y}
 function img(u){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u})}
-async function card(id){
- const p=P[id],cv=document.createElement('canvas');cv.width=1080;cv.height=1920;
+async function card(r){
+ const id=r.id,p=P[id],cv=document.createElement('canvas');cv.width=1080;cv.height=1920;
  const c=cv.getContext('2d');c.textAlign='center';
  c.fillStyle='#F4F1EA';c.fillRect(0,0,1080,1920);
  c.fillStyle=p.c;c.fillRect(0,0,1080,1080);
@@ -105,14 +99,19 @@ async function card(id){
  else{c.fillStyle='rgba(43,45,47,.12)';c.beginPath();c.arc(540,540,330,0,7);c.fill();c.fillStyle='#2B2D2F';c.font='bold 300px system-ui';c.textBaseline='middle';c.fillText(id,540,540);c.textBaseline='alphabetic'}
  c.fillStyle=p.c;c.fillRect(0,1080,1080,14);
  c.fillStyle='#2B2D2F';
- c.font='bold 34px system-ui';c.fillText('WRAPPED NUDISTA 2026',540,1150);
- c.font='bold 58px system-ui';c.fillText(nick,540,1215);
- c.font='bold 80px system-ui';const y=wrap(c,p.n,540,1315,940,88);
- c.font='40px system-ui';wrap(c,p.t,540,y+75,900,52);
- c.font='36px system-ui';
- c.fillText('Eventos: '+Q[0].o[A[0]]+'  ·  Ciudades: '+Q[1].o[A[1]],540,1715);
- wrap(c,'Para 2027: '+Q[5].o[A[5]],540,1765,900,46);
- c.font='bold 40px system-ui';c.fillText(CFG.HANDLE+'  ·  directorionudcol.com',540,1870);
+ c.font='bold 30px system-ui';c.fillText('WRAPPED NUDISTA 2026',540,1135);
+ c.font='bold 52px system-ui';c.fillText(nick,540,1192);
+ c.font='bold 72px system-ui';const y=wrap(c,p.n,540,1272,940,78);
+ c.font='bold 32px system-ui';
+ c.fillText('Nivel: '+(r.lvl<=1?'Novato':r.lvl<=4?'Con experiencia':'Experimentado')+(r.sec>=0?' · Toque de '+FL[r.sec]:''),540,y+56);
+ c.font='36px system-ui';wrap(c,p.t,540,y+120,920,46);
+ const h=Math.round([5,20,40,60][A[0]]*[2,5,8,20][A[7]]/10)*10;
+ const st=[['EVENTOS',Q[0].o[A[0]]],['CIUDADES',Q[1].o[A[1]]],['HORAS (APROX.)','≈ '+h],['FRECUENCIA',['1/mes o menos','1 a 3 / mes','4 a 6 / mes'][A[9]]],['MEJOR EVENTO',Q[10].o[A[10]]],['EN EL NUDISMO',['Este año','1 a 2 años','3 a 5 años','+5 años'][A[6]]]];
+ st.forEach((s,k)=>{const x=70+(k%3)*320,yy=1640+Math.floor(k/3)*110;
+  c.fillStyle='rgba(43,45,47,.09)';c.beginPath();(c.roundRect||c.rect).call(c,x,yy,300,96,18);c.fill();
+  c.fillStyle='#2B2D2F';c.font='bold 30px system-ui';c.fillText(s[1],x+150,yy+46);
+  c.font='20px system-ui';c.fillText(s[0],x+150,yy+78)});
+ c.font='bold 34px system-ui';c.fillText(CFG.HANDLE+'  ·  directorionudcol.com',540,1885);
  return new Promise(r=>cv.toBlob(r,'image/png'));
 }
 </script></body></html>
